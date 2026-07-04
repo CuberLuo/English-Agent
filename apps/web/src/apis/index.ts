@@ -5,6 +5,7 @@ import { refreshTokenApi } from './auth'; //刷新token接口
 import { ElMessage } from 'element-plus';
 console.log('import.meta.env.DEV: ', import.meta.env.DEV);
 export const uploadUrl = import.meta.env.DEV ? 'http://192.168.88.1:9000' : 'http://线上地址待定';
+export const socketUrl = import.meta.env.DEV ? 'http://localhost:3000' : 'http://线上地址待定';
 export const timeout = 50000;
 //server服务器接口
 export const serverApi = axios.create({

@@ -25,13 +25,26 @@ export class InterceptorInterceptor implements NestInterceptor {
     const request = ctx.getRequest();
     return next.handle().pipe(
       map(data => {
+        if (typeof data !== 'object' || data === null) {
+          return data;
+        }
+        if (data?.code !== undefined && data?.data !== undefined) {
+          return {
+            timestamp: new Date().toISOString(),
+            path: request.url,
+            message: data.message || '请求成功',
+            code: data.code,
+            success: true,
+            data: transformBigInt(data.data) ?? null,
+          };
+        }
         return {
           timestamp: new Date().toISOString(),
           path: request.url,
-          message: data?.message || '请求成功',
-          code: data?.code || 200,
+          message: '请求成功',
+          code: 200,
           success: true,
-          data: transformBigInt(data?.data) ?? null,
+          data: transformBigInt(data) ?? null,
         };
       }),
     );
