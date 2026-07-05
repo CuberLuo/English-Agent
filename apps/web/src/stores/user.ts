@@ -18,6 +18,10 @@ export const useUserStore = defineStore(
     const updateToken = (newToken: Token) => {
       user.value!.token = newToken;
     };
+    //更新用户单词数量
+    const updateUserWordNumber = (wordNumber: number) => {
+      user.value!.wordNumber = wordNumber;
+    };
     //点击完成保存之后更新用户信息
     const updateUser = (params: UserUpdate) => {
       user.value!.name = params.name; //名字
@@ -56,6 +60,7 @@ export const useUserStore = defineStore(
       updateToken,
       updateUser,
       getUpdateUserInfo,
+      updateUserWordNumber,
     };
   },
   { persist: true },
