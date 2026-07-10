@@ -6,17 +6,28 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MinioModule } from './minio/minio.module';
 import { PayModule } from './pay/pay.module';
-
+import { EmailModule } from './email/email.module';
+import { BullModule } from '@nestjs/bullmq';
 @Global()
 @Module({
   providers: [SharedService],
-  exports: [SharedService, PrismaModule, ResponseModule, JwtModule, ConfigModule, MinioModule, PayModule],
+  exports: [SharedService, PrismaModule, ResponseModule, JwtModule, ConfigModule, MinioModule, PayModule, EmailModule],
   imports: [
     PrismaModule,
     ResponseModule,
     ConfigModule.forRoot({
       isGlobal: true, //全局配置
       envFilePath: '.env', //环境变量文件
+    }),
+    BullModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        connection: {
+          host: configService.get('REDIS_HOST'),
+          port: Number(configService.get('REDIS_PORT')),
+        },
+      }),
     }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -28,6 +39,7 @@ import { PayModule } from './pay/pay.module';
     }),
     MinioModule,
     PayModule,
+    EmailModule,
   ],
 })
 export class SharedModule {}
