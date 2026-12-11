@@ -77,17 +77,17 @@ const main = async () => {
   });
   await prisma.$connect();
   const bucket = 'course';
-  const minio = new Minio.Client({
-    endPoint: process.env.MINIO_ENDPOINT!,
-    port: Number(process.env.MINIO_PORT),
-    useSSL: !!Number(process.env.MINIO_USE_SSL!),
-    accessKey: process.env.MINIO_ACCESS_KEY!,
-    secretKey: process.env.MINIO_SECRET_KEY!,
+  const rustfs = new Minio.Client({
+    endPoint: process.env.RUSTFS_ENDPOINT!,
+    port: Number(process.env.RUSTFS_PORT),
+    useSSL: !!Number(process.env.RUSTFS_USE_SSL!),
+    accessKey: process.env.RUSTFS_ACCESS_KEY!,
+    secretKey: process.env.RUSTFS_SECRET_KEY!,
   });
-  const exists = await minio.bucketExists(bucket); //检查是否存在
+  const exists = await rustfs.bucketExists(bucket); //检查是否存在
   if (!exists) {
-    await minio.makeBucket(bucket); //创建桶
-    await minio.setBucketPolicy(
+    await rustfs.makeBucket(bucket); //创建桶
+    await rustfs.setBucketPolicy(
       bucket,
       JSON.stringify({
         Version: '2012-10-17', //策略语言版本版本 类似于http版本 例如http1.1 http2.0 这个值固定即可
@@ -105,7 +105,7 @@ const main = async () => {
   }
   for (const item of data) {
     const file = fs.readFileSync(`./prisma/assets/${item.value}.png`);
-    await minio.putObject(bucket, `${item.value}.png`, file, file.length, {
+    await rustfs.putObject(bucket, `${item.value}.png`, file, file.length, {
       'Content-Type': 'image/png',
     });
     await prisma.course.create({

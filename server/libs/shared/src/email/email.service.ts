@@ -25,8 +25,11 @@ export class EmailService implements OnModuleInit {
    * @param text 内容
    */
   async sendEmail(to: string, subject: string, text: string) {
+    if (!this.transporter) {
+      return false;
+    }
     try {
-      await this.transporter?.sendMail({
+      await this.transporter.sendMail({
         from: this.configService.get<string>('EMAIL_FROM'),
         to,
         subject,

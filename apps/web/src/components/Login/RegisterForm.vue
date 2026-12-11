@@ -1,7 +1,7 @@
 <template>
   <div class="mb-8">
-    <h1 class="text-3xl font-bold text-gray-800 mb-2">欢迎注册</h1>
-    <p class="text-gray-500 text-sm">请填写以下信息以完成注册</p>
+    <h1 class="text-3xl font-bold text-gray-800 dark:text-slate-100 mb-2">欢迎注册</h1>
+    <p class="text-gray-500 dark:text-slate-400 text-sm">请填写以下信息以完成注册</p>
   </div>
   <el-form ref="formRef" :model="form" :rules="rules" label-width="80" label-position="top" class="space-y-6">
     <el-form-item prop="name">

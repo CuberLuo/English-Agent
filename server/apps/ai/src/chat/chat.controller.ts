@@ -15,6 +15,9 @@ export class ChatController {
     const stream = await this.chatService.streamCompletion(createChatDto);
     for await (const chunk of stream) {
       const [msg] = chunk;
+      //过滤掉工具消息（如 RAG 的 knowledgeSearch 检索结果），不直接下发到前端
+      const msgType = typeof msg.getType === 'function' ? msg.getType() : msg.type;
+      if (msgType !== 'ai') continue;
       //深度思考返回的内容不在content中，在additional_kwargs.reasoning_content中
       const thinkMsg = msg.additional_kwargs?.reasoning_content ?? '';
       if (thinkMsg) {

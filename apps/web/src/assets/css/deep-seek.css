@@ -294,3 +294,61 @@
   border-radius: 0 6px 6px 0;
   font-size: 0.92em;
 }
+
+.dark .deepseek-markdown {
+  color: var(--color-slate-300);
+}
+
+.dark .deepseek-markdown :is(h1, h2, h3, h4, strong) {
+  color: var(--color-slate-100);
+}
+
+.dark .deepseek-markdown :is(h5, h6, del) {
+  color: var(--color-slate-400);
+}
+
+.dark .deepseek-markdown :is(h1, h2, table, th, td, tr, hr) {
+  border-color: var(--color-slate-700);
+}
+
+.dark .deepseek-markdown em {
+  color: var(--color-purple-300);
+}
+
+.dark .deepseek-markdown a {
+  color: var(--color-indigo-300);
+}
+
+.dark .deepseek-markdown a:hover {
+  color: var(--color-indigo-200);
+}
+
+.dark .deepseek-markdown :not(pre) > code {
+  background-color: var(--color-slate-800);
+  color: var(--color-rose-300);
+}
+
+.dark .deepseek-markdown :is(blockquote, thead, tbody tr:nth-child(even)) {
+  background-color: var(--color-slate-800);
+  color: var(--color-slate-300);
+}
+
+.dark .deepseek-markdown th {
+  color: var(--color-slate-100);
+}
+
+.dark .deepseek-markdown tbody tr:hover {
+  background-color: var(--color-indigo-950);
+}
+
+.dark .deepseek-markdown .note {
+  background-color: var(--color-blue-950);
+}
+
+.dark .deepseek-markdown .warning {
+  background-color: var(--color-amber-950);
+}
+
+.dark .deepseek-markdown .tip {
+  background-color: var(--color-emerald-950);
+}

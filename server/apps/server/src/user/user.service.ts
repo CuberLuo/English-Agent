@@ -5,7 +5,7 @@ import type { Prisma } from '@libs/shared/generated/prisma/client';
 import { AuthService } from '../auth/auth.service';
 import { JwtService } from '@nestjs/jwt';
 import { userSelect, updateUserSelect } from './user.select';
-import { MinioService } from '@libs/shared/minio/minio.service';
+import { RustfsService } from '@libs/shared/rustfs/rustfs.service';
 import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
 
@@ -16,7 +16,7 @@ export class UserService {
     private readonly responseService: ResponseService,
     private readonly authService: AuthService,
     private readonly jwtService: JwtService,
-    private readonly minioService: MinioService,
+    private readonly rustfsService: RustfsService,
     private readonly configService: ConfigService,
   ) {}
   //登录
@@ -133,22 +133,22 @@ export class UserService {
     if (file.size > 1024 * 1024 * 5) {
       return this.responseService.error(null, '文件大小不能超过5MB');
     }
-    //获取minio客户端
-    const client = this.minioService.getClient();
+    //获取S3客户端
+    const client = this.rustfsService.getClient();
     //获取bucket桶名
-    const bucket = this.minioService.getBucket();
+    const bucket = this.rustfsService.getBucket();
     //资源的名称
     const fileName = `${Date.now()}-${file.originalname}`;
-    //上传资源到minio
+    //上传资源到对象存储
     await client.putObject(bucket, fileName, file.buffer, file.size, {
       'Content-Type': file.mimetype,
     });
     //返回文件url
-    const isHttps = !!Number(this.configService.get('MINIO_USE_SSL')); //是否启用SSL
+    const isHttps = !!Number(this.configService.get('RUSTFS_USE_SSL')); //是否启用SSL
     const baseUrl = isHttps ? 'https' : 'http'; //前缀http
-    const port = this.configService.get<string>('MINIO_PORT')!; //端口9000
+    const port = this.configService.get<string>('RUSTFS_PORT')!; //端口9000
     const databaseUrl = `/${bucket}/${fileName}`; //数据库url /avatar/1234567890-xiaomansdas.jpg
-    const previewUrl = `${baseUrl}://${this.configService.get('MINIO_ENDPOINT')}:${port}${databaseUrl}`;
+    const previewUrl = `${baseUrl}://${this.configService.get('RUSTFS_ENDPOINT')}:${port}${databaseUrl}`;
     //previewUrl->http://192.168.88.1:9000/avatar/1234567890-xiaomansdas.jpg
     //databaseUrl->/avatar/1234567890-xiaomansdas.jpg
     return this.responseService.success({

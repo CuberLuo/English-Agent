@@ -7,46 +7,46 @@
 
         <!-- 弹框 -->
         <div
-          class="relative w-full max-w-md rounded-2xl bg-white shadow-xl shadow-indigo-500/10 border border-zinc-100 overflow-hidden"
+          class="relative w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 shadow-xl shadow-indigo-500/10 border border-zinc-100 dark:border-slate-800 overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-labelledby="pay-dialog-title">
           <!-- 标题 -->
-          <div class="px-6 pt-6 pb-4 border-b border-zinc-100">
-            <h2 id="pay-dialog-title" class="text-lg font-semibold text-zinc-900">确认支付</h2>
-            <p class="mt-1 text-sm text-zinc-500">请核对课程信息后完成支付</p>
+          <div class="px-6 pt-6 pb-4 border-b border-zinc-100 dark:border-slate-800">
+            <h2 id="pay-dialog-title" class="text-lg font-semibold text-zinc-900 dark:text-slate-100">确认支付</h2>
+            <p class="mt-1 text-sm text-zinc-500 dark:text-slate-400">请核对课程信息后完成支付</p>
           </div>
           <!-- 课程信息（有 course 时展示） -->
           <div v-if="course" class="p-6 space-y-4">
-            <div class="flex gap-4 rounded-xl bg-zinc-50/80 p-4">
-              <div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-zinc-200">
+            <div class="flex gap-4 rounded-xl bg-zinc-50/80 dark:bg-slate-950/60 p-4">
+              <div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-zinc-200 dark:bg-slate-800">
                 <img :src="imageSrc(course.url)" :alt="course.name" class="w-full h-full object-cover" />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-sm font-medium text-zinc-900 line-clamp-2">{{ course.name }}</h3>
-                <p class="mt-1 text-xs text-zinc-500">讲师 {{ course.teacher }}</p>
+                <h3 class="text-sm font-medium text-zinc-900 dark:text-slate-100 line-clamp-2">{{ course.name }}</h3>
+                <p class="mt-1 text-xs text-zinc-500 dark:text-slate-400">讲师 {{ course.teacher }}</p>
               </div>
             </div>
-            <div class="flex items-center justify-between rounded-xl border border-zinc-100 bg-indigo-50/50 px-4 py-3">
-              <span class="text-sm text-zinc-600">支付金额</span>
-              <span class="text-xl font-bold text-indigo-600">¥{{ course.price }}</span>
+            <div class="flex items-center justify-between rounded-xl border border-zinc-100 dark:border-slate-800 bg-indigo-50/50 dark:bg-indigo-950/50 px-4 py-3">
+              <span class="text-sm text-zinc-600 dark:text-slate-300">支付金额</span>
+              <span class="text-xl font-bold text-indigo-600 dark:text-indigo-300">¥{{ course.price }}</span>
             </div>
             <!-- 支付剩余时间倒计时（创建订单后显示） -->
             <div
               v-if="timeExpire > 0"
-              class="flex flex-col items-center rounded-xl border border-amber-100 bg-amber-50/50 px-4 py-3">
+              class="flex flex-col items-center rounded-xl border border-amber-100 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/40 px-4 py-3">
               <el-countdown title="支付剩余时间" format="HH:mm:ss" :value="timeExpire" @finish="tips" />
             </div>
           </div>
 
           <!-- 无数据时的占位 -->
-          <div v-else class="p-6 text-center text-sm text-zinc-400">暂无课程信息</div>
+          <div v-else class="p-6 text-center text-sm text-zinc-400 dark:text-slate-400">暂无课程信息</div>
 
           <!-- 底部按钮 -->
           <div class="flex gap-3 px-6 pb-6 pt-2">
             <button
               type="button"
-              class="flex-1 py-2.5 rounded-xl text-sm font-medium text-zinc-600 border border-zinc-200 bg-white hover:bg-zinc-50 transition-colors"
+              class="flex-1 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-slate-300 border border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-zinc-50 dark:hover:bg-slate-800 transition-colors"
               @click="close">
               取消
             </button>

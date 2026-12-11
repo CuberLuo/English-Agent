@@ -6,9 +6,13 @@ import type { AIMessageChunk, ReactAgent } from 'langchain';
 import { chatMode } from '../prompt/prompt.mode';
 import { createAgent } from 'langchain';
 import { ResponseService } from '@libs/shared';
+import { RagService } from '../rag/rag.service';
 @Injectable()
 export class ChatService implements OnModuleInit {
-  constructor(private readonly responseService: ResponseService) {}
+  constructor(
+    private readonly responseService: ResponseService,
+    private readonly ragService: RagService, //RAG 知识库服务
+  ) {}
   private checkpointer: PostgresSaver;
   async onModuleInit() {
     //1.初始化这个checkpoint
@@ -31,10 +35,15 @@ export class ChatService implements OnModuleInit {
     if (createChatDto.deepThink) {
       model = createDeepSeekReasoner(); //深度思考模型
     }
+    //RAG：挂知识库检索工具，LLM 自主决定是否调用（真 ReAct）。
+    //默认开启；请求体里 knowledgeSearch: false 可关闭
+    const tools =
+      createChatDto.knowledgeSearch === false ? [] : [this.ragService.searchTool(createChatDto.userId)];
     const agent = createAgent({
       model: model,
       systemPrompt: prompt,
       checkpointer: this.checkpointer,
+      tools,
     });
     //2.组装消息格式
     const id = `${createChatDto.userId}-${createChatDto.role}`;

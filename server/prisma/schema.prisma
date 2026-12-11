@@ -20,6 +20,13 @@ enum TradeStatus {
   TRADE_SUCCESS // 交易成功 可退款
   TRADE_FINISHED // 交易结束 不可退款
 }
+
+//知识库来源
+enum KnowledgeSource {
+  WORD // 单词表导入
+  TEXT // 手动文本入库
+  CHAT // 会话内容沉淀（预留）
+}
 //用户表
 model User {
   id              String           @id @default(cuid()) // 用户ID
@@ -131,4 +138,23 @@ model Course {
   createdAt     DateTime       @default(now()) // 创建时间
   updatedAt     DateTime       @updatedAt // 更新时间
   courseRecords CourseRecord[]
+}
+
+//RAG 知识库（pgvector 向量检索）
+model KnowledgeBase {
+  id        String                      @id @default(cuid()) // 知识条目ID
+  userId    String? // 为空表示公共知识库（如单词库），否则用户私有
+  source    KnowledgeSource             @default(TEXT) // 来源
+  sourceId  String? // 来源业务ID（如 WordBook.id），用于幂等去重
+  title     String // 标题（如单词本身 / 文本标题）
+  content   String // 用于向量化的正文（已经过分块）
+  meta      Json? // 附加元信息（词性、音标、标签等）
+  // pgvector 向量列：bge-m3 1024 维。Unsupported 类型不走 Prisma 查询构建器，
+  // 向量写入与相似度检索一律走 $executeRaw / $queryRaw（详见 apps/ai/src/rag）
+  embedding Unsupported("vector(1024)")?
+  createdAt DateTime                    @default(now()) // 创建时间
+  updatedAt DateTime                    @updatedAt // 更新时间
+
+  @@unique([source, sourceId]) // 幂等：同一来源只存一条（sourceId 为 NULL 的手动文本不参与去重）
+  @@index([userId])
 }

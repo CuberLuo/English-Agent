@@ -5,9 +5,10 @@ import { ChatModule } from './chat/chat.module';
 import { PromptModule } from './prompt/prompt.module';
 import { SharedModule } from '@libs/shared';
 import { DigestModule } from './digest/digest.module';
+import { RagModule } from './rag/rag.module';
 
 @Module({
-  imports: [ChatModule, PromptModule, SharedModule, DigestModule],
+  imports: [ChatModule, PromptModule, SharedModule, DigestModule, RagModule],
   controllers: [AiController],
   providers: [AiService],
 })

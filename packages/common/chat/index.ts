@@ -24,6 +24,7 @@ export type ChatModeList = ChatMode[];
 export type ChatDto = {
   deepThink: boolean; //深度思考
   webSearch: boolean; //联网搜索
+  knowledgeSearch?: boolean; //知识库检索(RAG + pgvector)，默认开启，传 false 关闭
   role: ChatRoleType; //角色
   content: string; //内容
   userId: string; //用户id

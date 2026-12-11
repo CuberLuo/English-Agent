@@ -1,5 +1,40 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: light;
+  background-color: var(--el-bg-color);
+  color: var(--el-text-color-primary);
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: var(--el-bg-color-page);
+  --el-bg-color-page: var(--color-slate-950);
+  --el-bg-color: var(--color-slate-900);
+  --el-bg-color-overlay: var(--color-slate-900);
+  --el-fill-color-blank: var(--color-slate-900);
+  --el-fill-color-light: var(--color-slate-800);
+  --el-border-color: var(--color-slate-700);
+  --el-border-color-light: var(--color-slate-700);
+  --el-border-color-lighter: var(--color-slate-800);
+  --el-text-color-primary: var(--color-slate-100);
+  --el-text-color-regular: var(--color-slate-300);
+  --el-text-color-secondary: var(--color-slate-400);
+  --el-text-color-placeholder: var(--color-slate-400);
+}
+
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-transition::view-transition-new(root) {
+  z-index: 1;
+}
+
 html,
 body,
 #app {

@@ -4,7 +4,7 @@
     <div v-if="isShow" class="fixed inset-0 shadow-lg z-50 p-30 pt-20">
       <div
         :class="wordList.length > 0 ? 'rounded-tr-[10px] rounded-tl-[10px]' : 'rounded-[10px]'"
-        class="flex items-center gap-2 shadow-lg w-1/2 mx-auto p-3 bg-white">
+        class="flex items-center gap-2 shadow-lg w-1/2 mx-auto p-3 bg-white dark:bg-slate-900">
         <el-icon size="20">
           <Search />
         </el-icon>
@@ -15,16 +15,16 @@
           v-model="search"
           class="w-full h-full text-sm border-none rounded-lg p-2 focus:outline-none" />
       </div>
-      <div v-if="wordList.length > 0" class="w-1/2 mx-auto max-h-[500px] border-t border-gray-200 overflow-y-auto">
+      <div v-if="wordList.length > 0" class="w-1/2 mx-auto max-h-[500px] border-t border-gray-200 dark:border-slate-700 overflow-y-auto">
         <div
           @click="copyWord(item.word)"
           v-for="item in wordList"
           :key="item.id"
-          class="bg-white hover:bg-blue-50 text-gray-800 p-4 cursor-pointer shadow-sm hover:shadow-md">
-          <div class="text-sm font-semibold text-blue-600 mb-1">
+          class="bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-100 p-4 cursor-pointer shadow-sm hover:shadow-md">
+          <div class="text-sm font-semibold text-blue-600 dark:text-blue-300 mb-1">
             {{ item.word }}
           </div>
-          <div v-html="item.translation" class="text-sm text-gray-700 mb-1 overflow-hidden line-clamp-2" />
+          <div v-html="item.translation" class="text-sm text-gray-700 dark:text-slate-300 mb-1 overflow-hidden line-clamp-2" />
         </div>
       </div>
     </div>

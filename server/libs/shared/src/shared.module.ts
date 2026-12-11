@@ -4,14 +4,14 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ResponseModule } from './response/response.module';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { MinioModule } from './minio/minio.module';
+import { RustfsModule } from './rustfs/rustfs.module';
 import { PayModule } from './pay/pay.module';
 import { EmailModule } from './email/email.module';
 import { BullModule } from '@nestjs/bullmq';
 @Global()
 @Module({
   providers: [SharedService],
-  exports: [SharedService, PrismaModule, ResponseModule, JwtModule, ConfigModule, MinioModule, PayModule, EmailModule],
+  exports: [SharedService, PrismaModule, ResponseModule, JwtModule, ConfigModule, RustfsModule, PayModule, EmailModule],
   imports: [
     PrismaModule,
     ResponseModule,
@@ -37,7 +37,7 @@ import { BullModule } from '@nestjs/bullmq';
         signOptions: { expiresIn: 10 }, //10秒过期 方便测试
       }),
     }),
-    MinioModule,
+    RustfsModule,
     PayModule,
     EmailModule,
   ],
